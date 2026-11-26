@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratory of Mucosal Biology</title>
+<meta name="description" content="The Laboratory of Mucosal Biology at KU Leuven builds human cell atlases of mucosal tissue and turns them into patient-derived organoid models, working on the gut–liver axis in chronic inflammatory disease.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: quiet institutional paper — one deep blue accent, hairline rules,
+   wide margins, mono for metadata. Single light visual world, deliberately restrained. */
+:root{
+  --paper:#FBFBFC; --surface:#FFFFFF; --panel:#F2F4F6; --panel-2:#EAEEF1;
+  --ink:#0F1419; --ink-2:#44505C; --ink-3:#77838F;
+  --rule:#E3E7EB; --rule-2:#CBD3DA;
+  --accent:#14537F; --accent-soft:#E8F0F6;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --maxw:1120px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-family:var(--display);font-weight:600;
+  letter-spacing:-.016em;line-height:1.12}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3)}
+.lede{font-size:18.5px;line-height:1.62;color:var(--ink-2);max-width:60ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(251,251,252,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.navbar{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;flex:none}
+.brand img{height:30px;width:auto}
+.btext{display:flex;flex-direction:column;line-height:1.15}
+.btext b{font-family:var(--display);font-size:15.5px;font-weight:600;letter-spacing:-.012em;white-space:nowrap}
+.btext i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--ink-3);margin-top:2px}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:7px 11px;border-radius:7px;
+  transition:color .18s,background .18s}
+nav a:hover{color:var(--ink);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;font-size:14px;font-weight:500;text-decoration:none;
+  padding:11px 20px;border-radius:8px;border:1px solid var(--rule-2);color:var(--ink);
+  background:var(--surface);transition:border-color .18s,background .18s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.btn-solid:hover{background:#0F4269;border-color:#0F4269;color:#fff}
+nav .btn{padding:8px 15px;font-size:13.5px}
+.menu-btn{display:none;margin-left:auto;width:40px;height:40px;place-items:center;
+  background:var(--surface);border:1px solid var(--rule-2);border-radius:8px;color:var(--ink);
+  cursor:pointer;font-size:17px}
+
+/* hero */
+.hero{border-bottom:1px solid var(--rule);background:var(--surface)}
+.hero-inner{max-width:var(--maxw);margin:0 auto;padding:96px 24px 68px}
+.hero h1{font-size:clamp(38px,5.6vw,62px);max-width:16ch;margin:18px 0 0}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:24px;max-width:50ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-strip{border-top:1px solid var(--rule);background:var(--surface)}
+.hero-strip div{max-width:var(--maxw);margin:0 auto;padding:18px 24px;display:flex;gap:10px;
+  flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3)}
+.hero-strip i{font-style:normal;color:var(--rule-2)}
+
+section{padding:78px 0;border-bottom:1px solid var(--rule)}
+.sec-head{margin-bottom:42px}
+.sec-head h2{font-size:clamp(27px,3.4vw,38px);margin-top:10px}
+.sec-head .lede{margin-top:14px}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pillar{background:var(--surface);border:1px solid var(--rule);border-radius:12px;
+  padding:30px 26px 26px;display:flex;flex-direction:column;gap:13px;
+  transition:border-color .2s,box-shadow .2s}
+.pillar:hover{border-color:var(--rule-2);box-shadow:0 10px 26px -20px rgba(15,20,25,.45)}
+.pillar .num{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--accent)}
+.pillar h3{font-size:23px}
+.pillar p{font-size:14.8px;color:var(--ink-2);line-height:1.62}
+
+/* framework, typographic */
+.frame{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--rule-2)}
+.stage{padding:22px 16px 4px 0;border-right:1px solid var(--rule)}
+.stage:last-child{border-right:0}
+.stage .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent)}
+.stage h4{font-family:var(--body);font-size:15.5px;font-weight:600;letter-spacing:0;
+  line-height:1.3;margin:9px 0 7px}
+.stage p{font-size:13.2px;color:var(--ink-3);line-height:1.52}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cap{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid var(--ink)}
+.cap h4{font-family:var(--body);font-size:16px;font-weight:600;letter-spacing:0}
+.cap p{font-size:14.4px;color:var(--ink-2);line-height:1.58}
+
+/* publications */
+.pubgroup+.pubgroup{margin-top:44px}
+.pubgroup>.eyebrow{display:block;margin-bottom:14px}
+.publist{border-top:1px solid var(--rule-2)}
+.pub{display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:center;
+  padding:21px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;
+  transition:background .18s,padding .18s}
+.pub:hover{background:var(--surface);padding-left:12px}
+.pub h4{font-family:var(--body);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.35}
+.pub p{font-size:14.2px;color:var(--ink-2);margin-top:5px;max-width:74ch;line-height:1.55}
+.venue{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);
+  text-align:right;white-space:nowrap}
+.venue b{display:block;color:var(--ink);font-weight:500}
+.venue i{display:block;margin-top:6px;font-style:normal;color:var(--accent);letter-spacing:.09em}
+
+/* projects */
+.projgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.projcard{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:7px}
+.projcard .yr{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--accent)}
+.projcard h4{font-family:var(--body);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.38}
+.projcard .code{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);margin-top:auto}
+.projnote{margin-top:34px;font-size:14.6px;color:var(--ink-2);line-height:1.62;max-width:78ch}
+.projnote a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.projnote a:hover{text-decoration:underline}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.stats div{border-top:2px solid var(--ink);padding-top:16px}
+.stats .v{font-family:var(--display);font-size:clamp(26px,3.2vw,36px);font-weight:600;
+  letter-spacing:-.028em;font-variant-numeric:tabular-nums;line-height:1}
+.stats .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:10px}
+
+/* team */
+#team .sec-head{display:grid;grid-template-columns:1.4fr .6fr;gap:46px;align-items:end}
+.teamshot{margin:0}
+.teamshot img{width:100%;border-radius:12px;border:1px solid var(--rule);filter:grayscale(1)}
+.teamshot figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-3);padding-top:10px}
+.teamgroup{margin-top:38px}
+.teamgroup>h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--ink-3);padding-bottom:12px;border-bottom:1px solid var(--rule-2);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px;margin-top:26px}
+.person{display:flex;flex-direction:column;gap:10px}
+.person .top{display:flex;align-items:center;gap:13px}
+.av{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;
+  overflow:hidden;font-family:var(--display);font-size:19px;font-weight:600;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #D4E3EE}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.photo{background:var(--panel);border-color:var(--rule)}
+.person h4{font-family:var(--body);font-size:16.5px;font-weight:600;letter-spacing:0}
+.person .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin-top:3px}
+.person p{font-size:14.2px;color:var(--ink-2);line-height:1.56}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-3);
+  border:1px solid var(--rule-2);border-radius:4px;padding:3px 7px}
+.links{display:flex;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase}
+.links a{color:var(--ink-3);text-decoration:none}
+.links a:hover{color:var(--accent)}
+.lead{grid-column:1/-1;background:var(--surface);border:1px solid var(--rule);
+  border-radius:12px;padding:30px 28px}
+.lead .av{width:104px;height:104px;font-size:28px}
+.lead h4{font-family:var(--display);font-size:22px;letter-spacing:-.015em}
+
+/* alumni */
+.alumni{list-style:none;margin:22px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.alumni li{background:var(--paper);padding:18px 20px}
+.alumni b{display:block;font-size:15.5px;font-weight:600}
+.alumni span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.02em;
+  color:var(--ink-3);margin-top:5px;line-height:1.45}
+.memoriam{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:14.5px;color:var(--ink-2);max-width:62ch}
+
+/* join */
+.status{border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:20px 24px;border-radius:0 10px 10px 0;margin-bottom:30px;max-width:72ch}
+.status .eyebrow{color:var(--accent);margin-bottom:8px}
+.status p{font-size:15px;color:var(--ink-2);line-height:1.62}
+.status a{color:var(--accent)}
+.join{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.joincard{border:1px solid var(--rule);background:var(--surface);border-radius:12px;
+  padding:30px 28px;display:flex;flex-direction:column;gap:11px;transition:border-color .2s}
+.joincard:hover{border-color:var(--accent)}
+.joincard h3{font-size:21px}
+.joincard p{font-size:14.6px;color:var(--ink-2);line-height:1.6}
+.joincard a{margin-top:auto;padding-top:14px;font-size:14px;color:var(--accent);
+  text-decoration:none;font-weight:500}
+.joincard a:hover{text-decoration:underline}
+
+/* news */
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-2)}
+.news li{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:16px 4px;
+  border-bottom:1px solid var(--rule)}
+.news span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3)}
+.news p{font-size:15px;color:var(--ink-2);line-height:1.55}
+.news em{font-style:italic}
+.news a{color:var(--accent);text-decoration:none}
+.news a:hover{text-decoration:underline}
+
+/* events */
+.event{display:grid;grid-template-columns:148px 1fr;gap:26px;padding:26px 0;
+  border-bottom:1px solid var(--rule)}
+.event .when{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--ink-3)}
+.event .when b{display:block;color:var(--accent);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:5px;font-weight:500}
+.event h3{font-size:21px;margin-bottom:9px}
+.event p{font-size:14.8px;color:var(--ink-2);line-height:1.6;max-width:70ch}
+
+body>footer{padding:56px 0 40px;background:var(--surface)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:38px}
+.foot h5{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 13px}
+.foot p,.foot a{font-size:14px;color:var(--ink-2);text-decoration:none;line-height:1.75}
+.foot a{display:block}
+.foot a:hover{color:var(--accent)}
+.foot-bot{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3)}
+
+
+@media (max-width:980px){
+  .hero-inner{padding-top:62px}
+  .pillars,.caps{grid-template-columns:1fr}
+  .projgrid{grid-template-columns:repeat(2,1fr)}
+  #team .sec-head{grid-template-columns:1fr;gap:28px}
+  .teamshot{max-width:360px}
+  .frame{grid-template-columns:repeat(3,1fr)}
+  .stage{border-bottom:1px solid var(--rule)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .join{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  nav{display:none;margin-left:0}
+  nav.open{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--surface);
+    border-bottom:1px solid var(--rule);padding:14px 20px;gap:4px;flex-direction:column;align-items:stretch}
+  .menu-btn{display:grid}
+  .frame{grid-template-columns:repeat(2,1fr)}
+  .projgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .pub{grid-template-columns:1fr}
+  .venue{text-align:left}
+  .event,.news li{grid-template-columns:1fr;gap:6px}
+  .foot{grid-template-columns:1fr}
+  section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a class="brand" href="#top">
+      <img src="img/logo.png" alt="Laboratory of Mucosal Biology">
+      <span class="btext"><b>Laboratory of Mucosal Biology</b><i>KU Leuven</i></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">≡</button>
+    <nav id="nav">
+      <a href="#positioning">What we do</a>
+      <a href="#framework">Approach</a>
+      <a href="#research">Research</a>
+      <a href="#data">Data</a>
+      <a href="#team">Team</a>
+      <a href="#news">News</a>
+      <a href="#events">Events</a>
+      <a class="btn btn-solid" href="#join">Join the lab</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<main>
+<div id="top"></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Systems Mucosal Biology · Gut–Liver Axis</p>
+      <h1>From human cellular atlases to <em>human experimental models</em></h1>
+      <p class="lede">We map human mucosal tissue at single-cell and spatial resolution, then rebuild
+        it in the dish — so that the mechanisms we propose can be tested in human cells from the
+        same patient the map came from.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#positioning">What we do</a>
+        <a class="btn" href="#join">Join the lab</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div>
+      <span>1.5M+ cells profiled in house</span><i>/</i>
+      <span>50+ patient-derived organoid lines</span><i>/</i>
+      <span>Paired tissue and blood from the same donors</span>
+    </div>
+  </div>
+</div>
+
+<!-- POSITIONING -->
+<section id="positioning">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Three lines of work, one question</h2>
+      <p class="lede">How epithelial, immune and microbial cells hold a mucosal barrier together —
+        and what gives way in chronic inflammatory disease.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">01</span>
+        <h3>Human cell atlases</h3>
+        <p>Reference maps of human mucosal tissue — epithelium and intraepithelial lymphocytes
+          across health and disease.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02</span>
+        <h3>Systems mucosal biology</h3>
+        <p>Reading those maps as a system rather than a cell list, to find the metabolic and
+          immune interactions that fail in disease.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">03</span>
+        <h3>The organoid toolbox</h3>
+        <p>Our own engineering line: patient-derived organoids that keep the regional identity of
+          their tissue of origin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Approach</p>
+      <h2>From tissue to mechanism, and back again</h2>
+      <p class="lede">A continuous loop. Each atlas narrows what is worth testing; each experiment
+        tells us what the next atlas should resolve.</p>
+    </div>
+    <div class="frame">
+      <div class="stage"><span class="n">01</span><h4>Human tissue</h4>
+        <p>Paired biopsies and blood from characterised cohorts.</p></div>
+      <div class="stage"><span class="n">02</span><h4>Cell atlas</h4>
+        <p>Single-cell and spatial maps of every state we can resolve.</p></div>
+      <div class="stage"><span class="n">03</span><h4>Systems analysis</h4>
+        <p>Interaction networks that name the signals worth testing.</p></div>
+      <div class="stage"><span class="n">04</span><h4>Human models</h4>
+        <p>Atlas-guided organoids built from the same donors.</p></div>
+      <div class="stage"><span class="n">05</span><h4>Mechanism</h4>
+        <p>Perturbation, host–microbiota co-culture and imaging at scale.</p></div>
+      <div class="stage"><span class="n">06</span><h4>Translation</h4>
+        <p>From validated target to protected invention and partnered development.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">In the lab</p>
+      <h2>What a handful of biopsies lets us ask</h2>
+      <p class="lede">Profiling, immunophenotyping, organoid derivation and host–microbiota work
+        run on tissue from the same donor, so an observation and its test share a patient.</p>
+    </div>
+    <div class="caps">
+      <div class="cap"><h4>Single-cell and spatial</h4>
+        <p>Our own 10x Chromium iX, with the analysis done in the lab. Spatial transcriptomics runs
+          through LISCO; multiplex immunofluorescence is performed in house.</p></div>
+      <div class="cap"><h4>Immunophenotyping</h4>
+        <p>Spectral flow cytometry on paired tissue and blood down to intraepithelial lymphocyte
+          subsets.</p></div>
+      <div class="cap"><h4>Organoids</h4>
+        <p>Patient-derived lines from small and large intestines that retain regional identity,
+          virus-free genome engineering and a workstation for organoid–microbe co-culture.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Selected work</p>
+      <h2>Research highlights</h2>
+    </div>
+
+    <div class="pubgroup">
+      <span class="eyebrow">From our lab</span>
+      <div class="publist">
+        <a class="pub" href="https://www.biorxiv.org/content/10.64898/2026.03.26.713594v3">
+          <div><h4>Cirrhosis-associated immune dysfunction reflects impaired intestinal CD8αβ⁺ IEL
+              compartmentalization</h4>
+            <p>CD8αβ⁺ intraepithelial lymphocytes are depleted in the duodenum in cirrhosis, tracking
+              with markers of bacterial translocation. Reduced CCR9 and elevated plasma CCL25 point to
+              failed intestinal compartmentalisation rather than systemic exhaustion.</p></div>
+          <div class="venue"><b>EMBO Molecular Medicine</b>2026 · In press<br>Preprint on bioRxiv<i>Senior author</i></div>
+        </a>
+        <a class="pub" href="https://www.nature.com/articles/s41598-026-40348-2">
+          <div><h4>Hydrogen sulfide rescues IFNγ/TNFα-induced intestinal epithelial barrier dysfunction
+              by enhancing oxidative phosphorylation</h4>
+            <p>Barrier function restored in cytokine-challenged human intestinal epithelium,
+              identifying mitochondrial metabolism as a lever on barrier integrity.</p></div>
+          <div class="venue"><b>Scientific Reports</b>2026<i>Senior author</i></div>
+        </a>
+        <a class="pub" href="https://www.researchsquare.com/article/rs-7535904/v2">
+          <div><h4>Regional partitioning of colorectal epithelial cells is altered in gastrointestinal
+              disorders without overt inflammation</h4>
+            <p>Epithelial cells mapped across the human colorectum in health, irritable bowel syndrome
+              and Crohn's disease in remission, revealing regional differences within absorptive
+              lineages and ectopic epithelial programmes in disease.</p></div>
+          <div class="venue"><b>Preprint · Research Square</b>2026<i>First and lead corresponding author</i></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="pubgroup">
+      <span class="eyebrow">Collaborative studies</span>
+      <div class="publist">
+        <a class="pub" href="https://www.nature.com/articles/s41575-023-00784-1">
+          <div><h4>A roadmap for the Human Gut Cell Atlas</h4>
+            <p>A coordinated framework for building a comprehensive, spatially resolved atlas of the
+              human gastrointestinal tract.</p></div>
+          <div class="venue"><b>Nature Reviews Gastroenterology &amp; Hepatology</b>2023<i>Co-author</i></div>
+        </a>
+        <a class="pub" href="https://www.nature.com/articles/s41467-023-36071-5">
+          <div><h4>Spatially resolved transcriptomic profiling of degraded and challenging fresh
+              frozen samples</h4>
+            <p>RNA-Rescue Spatial Transcriptomics (RRST), a workflow that recovers mRNA from fresh
+              frozen specimens of moderate to low RNA quality, benchmarked across 52 tissue sections
+              including human lung, colon and small intestine.</p></div>
+          <div class="venue"><b>Nature Communications</b>2023<i>Co-author</i></div>
+        </a>
+        <a class="pub" href="https://www.biorxiv.org/content/10.64898/2026.10.09.753994v2">
+          <div><h4>The Human Gut Cell Atlas v1.0</h4>
+            <p>A unified, community-built reference of cellular diversity across the gut: ~944,000
+              healthy and disease-adjacent intestinal cells with linked anatomical, clinical and
+              technical metadata, and a five-level consensus cell taxonomy.</p></div>
+          <div class="venue"><b>Preprint · bioRxiv</b>2026<i>Co-author</i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Projects</p>
+      <h2>Projects led by the laboratory</h2>
+    </div>
+    <div class="projgrid">
+      <div class="projcard"><span class="yr">2025</span><h4>Bile acid immunoregulatory networks in chronic inflammation</h4><span class="code">3M250637</span></div>
+      <div class="projcard"><span class="yr">2024</span><h4>Enteric bacterial invasion in cirrhosis</h4><span class="code">3M240106</span></div>
+      <div class="projcard"><span class="yr">2023 – 2024</span><h4>Lipogenesis in physiology and disease</h4><span class="code">3M240032 · 3M230548</span></div>
+      <div class="projcard"><span class="yr">2022</span><h4>Epithelial barrier perturbations in cirrhosis</h4><span class="code">3M220590</span></div>
+    </div>
+    <p class="projnote">
+      <a href="https://research.kuleuven.be/en/portal?63=%22denadai-souza%22">See the research portal →</a></p>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Data and resources</p>
+      <h2>We release our data with our papers</h2>
+      <p class="lede">Sequencing data, browsable atlases and analysis code are deposited on
+        publication. Accessions and repository links for each study above will be listed here as
+        the manuscripts complete peer review.</p>
+    </div>
+    <div class="caps">
+      <div class="cap"><h4>Sequencing data</h4>
+        <p>Single-cell and spatial datasets deposited in public repositories under the accession
+          reported in each paper.</p></div>
+      <div class="cap"><h4>Browsable atlases</h4>
+        <p>Atlas-level data contributed to community resources so that others can explore it without
+          reprocessing.</p></div>
+      <div class="cap"><h4>Analysis code</h4>
+        <p>Processing and analysis pipelines released alongside the studies they support.</p></div>
+    </div>
+    <p style="margin-top:30px;font-size:14.6px;color:var(--ink-2)">For access to data from work
+      currently in press, please
+      <a href="mailto:alexandre.denadai-souza@kuleuven.be?subject=Data%20access%20enquiry"
+         style="color:var(--accent)">write to us</a>.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">At a glance</p></div>
+    <div class="stats">
+      <div><div class="v">2022</div><div class="k">Established</div></div>
+      <div><div class="v">€2M+</div><div class="k">Research funding</div></div>
+      <div><div class="v">1.5M+</div><div class="k">Single cells profiled in house</div></div>
+      <div><div class="v">50+</div><div class="k">Organoid lines</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Our team</p>
+        <h2>Experimental biology, omics and computation in one group</h2>
+        <p class="lede">Wet-lab mucosal immunology, single-cell and spatial omics, computational
+          biology and human organoid systems — which is why the atlas and the model stay in the same
+          conversation.</p>
+      </div>
+      <figure class="teamshot">
+        <img src="img/team.jpg" alt="The Laboratory of Mucosal Biology team, 2026">
+        <figcaption>The lab, 2026</figcaption>
+      </figure>
+    </div>
+
+    <div class="teamgroup">
+      <h3>Principal investigator</h3>
+      <div class="grid3">
+        <div class="person lead">
+          <div class="top"><div class="av photo"><img src="img/alexandre.png" alt=""></div>
+            <div><h4>Alexandre Denadai-Souza</h4><div class="role">Principal Investigator</div></div></div>
+          <p>Building human cellular atlases and using them to develop atlas-guided human experimental
+            models that uncover the mechanisms governing mucosal health and disease across the
+            gut–liver axis. Contributing member of the Human Cell Atlas and affiliated to LISCO, the
+            KU Leuven Institute for Single Cell Omics.</p>
+          <div class="chips"><span>Single-cell omics</span><span>Spatial biology</span><span>Human organoids</span><span>Systems biology</span><span>Computational biology</span></div>
+          <div class="links"><a href="https://orcid.org/0000-0003-0385-1321">ORCID</a><a href="https://scholar.google.com/citations?user=LkDcRmcAAAAJ">Google Scholar</a><a href="mailto:alexandre.denadai-souza@kuleuven.be">Email</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teamgroup">
+      <h3>PhD researchers</h3>
+      <div class="grid3">
+        <div class="person">
+          <div class="top"><div class="av photo"><img src="img/matthias.png" alt=""></div>
+            <div><h4>Matthias van Sligtenhorst</h4><div class="role">PhD Candidate</div></div></div>
+          <p>Developing and applying patient-derived organoid models to investigate epithelial
+            biology, tissue homeostasis and diseases of the gut–liver axis.</p>
+          <div class="chips"><span>Human organoids</span><span>Epithelial cell biology</span><span>High-content imaging</span></div>
+        </div>
+        <div class="person">
+          <div class="top"><div class="av photo"><img src="img/femke.png" alt=""></div>
+            <div><h4>Femke van Geest</h4><div class="role">PhD Candidate</div></div></div>
+          <p>Investigating cholesterol metabolism in immune cells, and how lipid handling shapes
+            immune function in chronic inflammatory disease.</p>
+          <div class="chips"><span>Immunometabolism</span><span>Cholesterol metabolism</span><span>Molecular biology</span></div>
+        </div>
+        <div class="person">
+          <div class="top"><div class="av photo"><img src="img/shigao.png" alt=""></div>
+            <div><h4>Shi Gao</h4><div class="role">PhD Candidate</div></div></div>
+          <p>Investigating novel bile acid immunoregulatory networks in chronic inflammatory disease.</p>
+          <div class="chips"><span>Immunometabolism</span><span>Preclinical research</span><span>Immunophenotyping</span></div>
+        </div>
+        <div class="person">
+          <div class="top"><div class="av photo"><img src="img/gabriel.png" alt=""></div>
+            <div><h4>Gabriel Henrique Caxali</h4><div class="role">PhD Candidate · CAPES Scholar</div></div></div>
+          <p>Single-cell and spatial analysis of mucin signatures in colorectal cancer progression
+            and liver metastasis.</p>
+          <div class="chips"><span>Computational biology</span><span>Transcriptomics</span><span>Omics integration</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teamgroup">
+      <h3>Master's students</h3>
+      <div class="grid3">
+        <div class="person">
+          <div class="top"><div class="av photo"><img src="img/vedika.png" alt=""></div>
+            <div><h4>Vedika Kapoor</h4><div class="role">Master's Student</div></div></div>
+          <p>Developing intestinal organoid models that preserve regional identity to study tissue
+            function in health and disease.</p>
+          <div class="chips"><span>Organoid culture</span><span>High-content imaging</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="teamgroup">
+      <h3>Alumni</h3>
+      <ul class="alumni">
+        <li><b>Cansu Akkaya</b><span>Senior Research Associate · left 2025<br>First author, EMBO Molecular Medicine<br>Now Expert Staff Scientist, VIB Antwerp</span></li>
+        <li><b>Janaine Prata</b><span>CAPES Scholar · left 2023<br>First author, Scientific Reports<br>Now Postdoc, Saint Louis University School of Medicine</span></li>
+      </ul>
+      <p class="memoriam">In memory of Justine Fiefvet, PhD candidate, who worked with the laboratory
+        on multicellular models of tissue regeneration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Work with us</p>
+      <h2>Joining the lab</h2>
+      <p class="lede">We host students every year and supervise doctoral and postdoctoral
+        researchers. If these are the questions you want to work on, write to us.</p>
+    </div>
+    <div class="status">
+      <p class="eyebrow">Open positions</p>
+      <p>Vacancies in the laboratory are advertised on the
+        <a href="https://www.kuleuven.be/personeel/jobsite/en">KU Leuven job site</a>. We also welcome
+        spontaneous applications from self-funded candidates and from candidates applying through
+        national, European and international fellowship schemes.</p>
+    </div>
+    <div class="join">
+      <div class="joincard">
+        <h3>Master's projects and internships</h3>
+        <p>Projects in organoid culture, single-cell analysis and mucosal immunology, each followed
+          from biopsy through to the atlas. Write with a short note on what interests you and why.</p>
+        <a href="mailto:alexandre.denadai-souza@kuleuven.be?subject=Master%27s%20project%20enquiry">Enquire about a project →</a>
+      </div>
+      <div class="joincard">
+        <h3>PhD and postdoctoral research</h3>
+        <p>We support FWO, Marie Skłodowska-Curie and international scholarship applications, and we
+          start working on the proposal with you well before the deadline.</p>
+        <a href="mailto:alexandre.denadai-souza@kuleuven.be?subject=PhD%2Fpostdoc%20fellowship">Discuss a fellowship →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">News</p>
+        <h2>Recent activity</h2>
+      </div>
+      <!-- Add new items at the top of this list and update the footer date. -->
+      <ul class="news">
+        <li><span>November 2026</span><p>Invited to <a href="https://www.humancellatlas.org/event/hcanext10-the-rosetta-stone-for-predictive-biology/">HCANext10: The Rosetta Stone for Predictive Biology</a>, London.</p></li>
+        <li><span>November 2026</span><p>Our cirrhosis study was accepted at <em>EMBO Molecular Medicine</em>.</p></li>
+        <li><span>November 2026</span><p>We convened the Leuven symposium on single-cell and spatial omics in liver research.</p></li>
+        <li><span>October 2026</span><p>Gabriel Henrique Caxali presented the colorectal mucin work at a KU Leuven research seminar.</p></li>
+        <li><span>June 2026</span><p>Programme committee, Human Cell Atlas General Meeting, Boston.</p></li>
+        <li><span>February 2026</span><p>Our hydrogen sulfide study appeared in <em>Scientific Reports</em>.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Events</p>
+        <h2>Meetings we convene and help programme</h2>
+      </div>
+      <div class="event">
+        <div class="when"><b>Upcoming</b>29 June – 1 July 2027<br>The Hague, Netherlands</div>
+        <div>
+          <h3>Human Cell Atlas General Meeting 2027</h3>
+          <p>Alexandre Denadai-Souza serves on the programme committee.</p>
+          <p style="margin-top:14px"><a class="btn" href="https://events.humancellatlas.org/2027HCAGM">Meeting page</a></p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="when"><b>Convened by the lab</b>5 November 2026<br>Leuven, Belgium</div>
+        <div>
+          <h3>Mapping Liver Physiology and Disease Through Single-Cell and Spatial Omics</h3>
+          <p>A one-day symposium co-chaired by Alexandre Denadai-Souza and Hannelie Korf, bringing
+            together single-cell and spatial approaches to liver physiology and disease. A further
+            edition is under discussion.</p>
+          <p style="margin-top:14px"><a class="btn" href="https://lmbiol.com/events/">Programme</a></p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="when"><b>2026</b>16 – 18 June 2026<br>Boston, USA</div>
+        <div>
+          <h3>Human Cell Atlas General Meeting 2026</h3>
+          <p>Programme committee member.</p>
+          <p style="margin-top:14px"><a class="btn" href="https://www.humancellatlas.org/event/2026-hca-general-meeting/">Meeting page</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h5>Laboratory of Mucosal Biology</h5>
+        <p>Hepatology Research Unit<br>
+          Department of Chronic Diseases and Metabolism<br>
+          KU Leuven · Herestraat 49, O&amp;N1 box 703<br>
+          3000 Leuven, Belgium</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:alexandre.denadai-souza@kuleuven.be">alexandre.denadai-souza@kuleuven.be</a>
+        <a href="tel:+3216321423">+32 16 32 14 23</a>
+      </div>
+      <div>
+        <h5>Affiliations</h5>
+        <a href="https://www.kuleuven.be/wieiswie/en/person/00118612">KU Leuven</a>
+        <a href="https://lisco.kuleuven.be">LISCO — KU Leuven Institute for Single Cell Omics</a>
+        <a href="https://www.humancellatlas.org">Human Cell Atlas — contributing member</a>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 Laboratory of Mucosal Biology · Last updated November 2026</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'), btn=document.getElementById('menuBtn');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
+</body>
+</html>
